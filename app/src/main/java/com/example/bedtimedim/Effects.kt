@@ -25,14 +25,14 @@ object Effects {
 
         val e = p.edit().putBoolean("saved", true)
 
-        if (p.getBoolean("dnd", false) && hasDndAccess(ctx)) {
+        if (p.getBoolean("dnd", true) && hasDndAccess(ctx)) {
             val nm = ctx.getSystemService(NotificationManager::class.java)
             e.putInt("prev_filter", nm.currentInterruptionFilter)
             nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALARMS)
             e.putBoolean("did_dnd", true)
         }
 
-        if (p.getBoolean("gray", false) && canWriteSecure(ctx)) {
+        if (p.getBoolean("gray", true) && canWriteSecure(ctx)) {
             try {
                 val cr = ctx.contentResolver
                 e.putInt("prev_gray", Settings.Secure.getInt(cr, K_ENABLED, 0))

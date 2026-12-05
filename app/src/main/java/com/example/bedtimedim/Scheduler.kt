@@ -43,7 +43,7 @@ object Scheduler {
             am.cancel(pi(ctx, 1, ACTION_FIRE))
             return null
         }
-        val t = nextTime(p.getInt("h", 23), p.getInt("m", 0))
+        val t = nextTime(p.getInt("h", 22), p.getInt("m", 0))
         am.setAlarmClock(AlarmManager.AlarmClockInfo(t, showPi(ctx)), pi(ctx, 1, ACTION_FIRE))
         return t
     }
@@ -52,7 +52,7 @@ object Scheduler {
     fun scheduleWake(ctx: Context): Long {
         val p = Prefs.get(ctx)
         val am = ctx.getSystemService(AlarmManager::class.java)
-        val t = nextTime(p.getInt("wh", 6), p.getInt("wm", 30))
+        val t = nextTime(p.getInt("wh", 7), p.getInt("wm", 0))
         am.setAlarmClock(AlarmManager.AlarmClockInfo(t, showPi(ctx)), pi(ctx, 3, ACTION_WAKE))
         return t
     }

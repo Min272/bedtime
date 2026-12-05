@@ -36,6 +36,7 @@ class DimService : Service() {
         private const val NOTIFICATION_ID = 1
 
         private const val DIM_DURATION = 180_000L // 3 phút
+        private const val TARGET_DIM = 0.4f // độ tối cố định 40%
         private const val PREVIEW_DURATION = 60_000L // xem thử 1 phút
         private const val WAKE_GRACE = 10 * 60 * 1000L // dự phòng sau giờ thức dậy
         private const val RAMP_INTERVAL = 3_000L
@@ -151,11 +152,7 @@ class DimService : Service() {
             PixelFormat.TRANSLUCENT
         )
 
-        val target = (
-            Prefs.get(this)
-                .getInt("dim", 70)
-                .coerceIn(20, 80)
-            ) / 100f
+        val target = TARGET_DIM
 
         layoutParams.alpha = if (instant) target else 0f
 
